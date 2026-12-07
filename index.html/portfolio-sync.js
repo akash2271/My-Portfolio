@@ -586,6 +586,8 @@
         window.__highlightPortfolioNav?.();
     }
 
+    let hasBackendApi = false;
+
     async function fetchAndApply(force = false) {
         try {
             const url = isPreview ? `/api/portfolio?preview=1&t=${Date.now()}` : `/api/portfolio?t=${Date.now()}`;
@@ -593,19 +595,24 @@
             if (res.status === 401 && isPreview) {
                 res = await fetch(`/api/portfolio?t=${Date.now()}`, { cache: 'no-store' });
             }
-            if (!res.ok) return;
+            if (!res.ok) return false;
+            const ct = res.headers.get('content-type') || '';
+            if (!ct.includes('application/json')) return false;
             const payload = await res.json();
+            hasBackendApi = true;
             if (!force && !isPreview && currentVersion !== null && payload.version === currentVersion) {
-                return;
+                return true;
             }
             currentVersion = payload.version;
             applyPortfolioData(payload);
+            return true;
         } catch {
-            // Keep existing static HTML intact if API is unavailable (e.g. opened via file://)
+            // Keep existing static HTML intact if API is unavailable (e.g. static Netlify or file://)
+            return false;
         }
     }
 
-    // Contact form live submission through backend API
+    // Contact form live submission through backend API (with Web3Forms fallback on static hosting)
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
@@ -624,21 +631,33 @@
             feedback.className = 'form-feedback';
             feedback.textContent = '';
 
+            const payload = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
             try {
-                const res = await fetch('/api/contact', {
+                let res = await fetch('/api/contact', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: document.getElementById('name').value,
-                        email: document.getElementById('email').value,
-                        subject: document.getElementById('subject').value,
-                        message: document.getElementById('message').value
-                    })
+                    body: JSON.stringify(payload)
                 });
-                const json = await res.json();
-                if (!res.ok) throw new Error(json.error || 'Failed to send message');
+                if (res.status === 404 || res.status === 405) {
+                    const accessKey = contactForm.querySelector('input[name="access_key"]')?.value;
+                    if (accessKey) {
+                        res = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                            body: JSON.stringify({ access_key: accessKey, ...payload })
+                        });
+                    }
+                }
+                const json = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(json.error || json.message || 'Failed to send message');
                 feedback.classList.add('success');
-                feedback.textContent = json.message || 'Message sent successfully!';
+                feedback.textContent = json.message || 'Thank you! Your message has been sent.';
                 contactForm.reset();
             } catch (err) {
                 feedback.classList.add('error');
@@ -650,27 +669,29 @@
         });
     }
 
-    // Initial load + SSE real-time sync + focus revalidation
-    fetchAndApply(true);
+    // Initial load + SSE real-time sync + focus revalidation (only when backend API is present)
+    fetchAndApply(true).then((apiAvailable) => {
+        if (!apiAvailable || isPreview) return;
 
-    if (!isPreview && typeof EventSource !== 'undefined') {
-        try {
-            const sse = new EventSource('/api/portfolio/events');
-            sse.onmessage = (ev) => {
-                try {
-                    const msg = JSON.parse(ev.data);
-                    if (msg.type === 'portfolio_updated' && msg.version !== currentVersion) {
-                        fetchAndApply(true);
-                    }
-                } catch {}
-            };
-        } catch {}
-    }
+        if (typeof EventSource !== 'undefined') {
+            try {
+                const sse = new EventSource('/api/portfolio/events');
+                sse.onmessage = (ev) => {
+                    try {
+                        const msg = JSON.parse(ev.data);
+                        if (msg.type === 'portfolio_updated' && msg.version !== currentVersion) {
+                            fetchAndApply(true);
+                        }
+                    } catch {}
+                };
+            } catch {}
+        }
 
-    window.addEventListener('focus', () => {
-        if (!isPreview) fetchAndApply(false);
-    });
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && !isPreview) fetchAndApply(false);
+        window.addEventListener('focus', () => {
+            if (hasBackendApi) fetchAndApply(false);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && hasBackendApi) fetchAndApply(false);
+        });
     });
 })();
