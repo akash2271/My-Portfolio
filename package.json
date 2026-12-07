@@ -1,0 +1,27 @@
+{
+  "name": "akash-portfolio-cms",
+  "version": "1.0.0",
+  "description": "Portfolio website with separate Admin CMS dashboard and SQLite backend",
+  "main": "server/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "cms",
+    "admin-dashboard",
+    "sqlite"
+  ],
+  "author": "Akash Maurya",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "multer": "^2.1.1"
+  }
+}

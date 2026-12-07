@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio CMS — Admin Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-mark">AM</div>
+                    <div class="brand-info">
+                        <strong>Portfolio CMS</strong>
+                        <span>Admin Control Center</span>
+                    </div>
+                </div>
+                <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close sidebar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <div class="nav-group-label">Overview</div>
+                <button class="nav-item active" data-section="overview">
+                    <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+                </button>
+
+                <div class="nav-group-label">Portfolio Sections</div>
+                <button class="nav-item" data-section="personal">
+                    <i class="fa-solid fa-id-card"></i><span>Personal & SEO</span>
+                </button>
+                <button class="nav-item" data-section="hero">
+                    <i class="fa-solid fa-bolt"></i><span>Hero Section</span>
+                </button>
+                <button class="nav-item" data-section="about">
+                    <i class="fa-solid fa-user"></i><span>About Me</span>
+                </button>
+                <button class="nav-item" data-section="skills">
+                    <i class="fa-solid fa-layer-group"></i><span>Skills</span>
+                </button>
+                <button class="nav-item" data-section="projects">
+                    <i class="fa-solid fa-diagram-project"></i><span>Projects</span>
+                </button>
+                <button class="nav-item" data-section="experiences">
+                    <i class="fa-solid fa-briefcase"></i><span>Experience</span>
+                </button>
+                <button class="nav-item" data-section="education">
+                    <i class="fa-solid fa-graduation-cap"></i><span>Education</span>
+                </button>
+                <button class="nav-item" data-section="certifications">
+                    <i class="fa-solid fa-award"></i><span>Certs & Achievements</span>
+                </button>
+                <button class="nav-item" data-section="custom-sections">
+                    <i class="fa-solid fa-cubes"></i><span>Custom Sections</span>
+                </button>
+
+                <div class="nav-group-label">Site & Assets</div>
+                <button class="nav-item" data-section="contact">
+                    <i class="fa-solid fa-envelope"></i><span>Contact & Inbox</span>
+                    <span class="nav-badge hidden" id="unreadBadge">0</span>
+                </button>
+                <button class="nav-item" data-section="navigation">
+                    <i class="fa-solid fa-compass"></i><span>Navigation & Footer</span>
+                </button>
+                <button class="nav-item" data-section="media">
+                    <i class="fa-solid fa-images"></i><span>Media Library</span>
+                </button>
+
+                <div class="nav-group-label">Administration</div>
+                <button class="nav-item" data-section="security">
+                    <i class="fa-solid fa-shield-halved"></i><span>Account & Security</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/" target="_blank" class="btn btn-ghost btn-sm full-width">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site
+                </a>
+                <button class="btn btn-danger-soft btn-sm full-width" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrap">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                        <p class="page-subtitle" id="pageSubtitle">Portfolio overview and publishing status</p>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="status-pill" id="publishStatusPill">
+                        <span class="dot"></span>
+                        <span id="publishStatusText">Loading...</span>
+                    </span>
+                    <button class="icon-btn" id="themeToggleBtn" title="Toggle light/dark mode" aria-label="Toggle theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                    <button class="btn btn-outline btn-sm" id="previewBtn">
+                        <i class="fa-regular fa-eye"></i> <span>Preview</span>
+                    </button>
+                    <button class="btn btn-primary btn-sm" id="publishBtn">
+                        <i class="fa-solid fa-rocket"></i> <span>Publish Changes</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="content-area" id="contentArea">
+                <div class="loading-state">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading Portfolio CMS...
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Generic Modal -->
+    <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true">
+        <div class="modal-card" id="modalCard">
+            <div class="modal-header">
+                <h2 id="modalTitle">Modal</h2>
+                <button class="icon-btn" id="modalCloseBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal-overlay hidden" id="previewOverlay" role="dialog" aria-modal="true">
+        <div class="preview-modal">
+            <div class="modal-header">
+                <div class="preview-title-group">
+                    <h2>Live Draft Preview</h2>
+                    <span class="badge badge-amber" id="previewBadge">Includes unpublished draft changes</span>
+                </div>
+                <div class="preview-controls">
+                    <button class="btn btn-ghost btn-xs active" data-vp="desktop"><i class="fa-solid fa-desktop"></i> Desktop</button>
+                    <button class="btn btn-ghost btn-xs" data-vp="mobile"><i class="fa-solid fa-mobile-screen"></i> Mobile</button>
+                    <a href="/?preview=1" target="_blank" class="btn btn-outline btn-xs"><i class="fa-solid fa-up-right-from-square"></i> New Tab</a>
+                    <button class="btn btn-primary btn-xs" id="previewPublishBtn"><i class="fa-solid fa-rocket"></i> Publish</button>
+                    <button class="icon-btn" id="previewCloseBtn" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="preview-frame-wrap" id="previewFrameWrap">
+                <iframe id="previewIframe" title="Portfolio Draft Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Dialog -->
+    <div class="modal-overlay hidden" id="confirmOverlay" role="alertdialog" aria-modal="true">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h2 id="confirmTitle">Confirm Action</h2>
+                <button class="icon-btn" id="confirmCloseBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage" class="confirm-text"></p>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost" id="confirmCancelBtn">Cancel</button>
+                    <button class="btn btn-danger" id="confirmOkBtn">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/admin/app.js"></script>
+</body>
+</html>

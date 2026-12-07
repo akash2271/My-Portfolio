@@ -1,0 +1,410 @@
+<!DOCTYPE HTML>
+
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="x-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width-device-width, initial-scale.0">
+   <title>Welcome Page</title>
+   <link rel="stylesheet" href="normalize.css" />
+   <link rel="stylesheet" href="<link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@1,900&display=swap" rel="stylesheet">" />
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Work+Sans&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdn.vectorstock.com/i/1000x1000/88/89/tricolor-indian-flag-map-background-for-republic-vector-19238889.webp" width="150" height="162" />
+   <link rel="stylesheet" href="https://www.facebook.com/incredibleindia/" />
+   <link rel="stylesheet" href="https://kit.fontawesome.com/a076d05399.js" />
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+
+
+  <style>
+
+      body{
+          background-image: linear-gradient( 58.2deg,  rgba(40,91,212,0.73) -3%, rgb(0 0 0 / 40%) 100%, rgba(255,204,112,0.37) 97.7% );
+          font-family: 'Work Sans', sans-serif;
+      }
+      a{
+          text-decoration: none;
+      }
+      h1,h2,h3{                                               <article></article>
+          font-family: "Days One", sans-serif;
+      }
+
+    nav {
+
+        display: flex;
+        background-color: #200e3d;
+        justify-content: center;
+        position: fixed;
+        width: 100%;
+        z-index: 1;
+
+    }
+
+    nav ul {
+        display: flex;
+        align-items: center;
+        padding: 0 10%;
+        list-style: none;
+    }
+
+    nav ul li a {
+
+        font-size: 16px;
+        padding: 0 15px;
+        color: #FFFFFF;
+        transition: 0.2s;
+        text-transform: uppercase;
+    }
+
+    nav ul li a:hover {
+        transition: 0.2s;
+        color: #52c5ff
+    }
+    .container{
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    .hero{
+         padding-top: 130px;
+
+    }
+
+    .hero img{
+        border-style: none;
+        border-radius: 50%;
+        margin: 0 auto;
+        max-width: 440px;
+        display: block;
+    }
+
+    h1{
+        color: #0A0000;
+        text-align: center;
+        font-size: 24px;
+        margin: 30px 0px 100px;
+    }
+
+    .aboutus{
+        width: 90%;
+        max-width: 1100px;
+        height: auto;
+        background-color: white;
+        text-align: left;
+        padding: 40px 50px 70px;
+        margin: 0 auto;
+        box-shadow: 10px 10px 0px rgb(0 0 0 / 40%), -10px -10px 0px rgb(255 114 114 / 80%);
+    }
+
+    .aboutme-section{
+         padding: 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-flow: wrap;
+    }
+
+    .aboutus-image{
+        height: 450px;
+        width: 500px;
+        background-image: url('https://lh3.googleusercontent.com/a/ACg8ocKV1TjjF5YrqZa0q8uKOG2Exiw0DNlBvbUq5hX7vlmhsIJRjSe3gKjVobgsf7ihDBJ0rKt5Y4MdSEfrt0fqkwPbsICx24A=s432-c-no');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .aboutus-text{
+        height: auto;
+        width: 40%;
+        margin-left: 40px;
+        text-align: left;
+    }
+
+    #project{
+        padding: 5px;
+        margin: 5%;
+        width: 90%;
+        height: auto;
+        text-align: center;
+    }
+
+    #project{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-flow: wrap;
+    }
+
+    #project h2{
+        color: #FFFFFF;
+    }
+
+    .achievements{
+        width: 550px;
+        height: 500px;
+        background: #FFFFFF;
+        position: relative;
+        border-radius: 10px;
+        background-image: url('https://reportify.in/wp-content/uploads/2024/01/Beyond-Classroom-1024x585.png');
+        margin: 20px;
+        background-size: cover;
+        background-position: center;
+    }
+    .text{
+         position: absolute;
+         height: 65px;
+         width: 100%;
+         left: 0;
+         bottom: 0;
+         z-index: 2;
+         background-color: #FFFFFF;
+         overflow: hidden;
+         transition: 0.2s;
+         
+    }
+    .text:hover{
+        height: 200px;
+        transition: 0.3s;
+    }
+    .text h3 {
+        margin-top: 3px;
+    }
+
+    .content {
+        color: #000000;
+    }
+
+    .button {
+        border: 5px solid #00FFFF;
+        border-radius: 10px;
+        width: 160px;
+        margin-bottom: 100px;
+        margin-left: 10px;
+    }
+    .contact{
+          width: 100%;
+          height: auto;
+          padding: 75px 0 50px 0;
+          text-align: center;
+          background-color: rgba(3,3,3,45%);
+    }
+    .comntact p{
+         margin-bottom: 100px;
+    }
+    .contact h2, .contact p {
+         color: #FFFFFF;
+    }
+
+    .contact-form {
+         max-width: 800px;
+         display: flex;
+         text-align: left;
+         max-width: 1100px;
+         margin: 0 auto;
+         color: #FFFFFF;
+    }
+
+    .contact-form label{
+         display: block;
+         margin-bottom: 9px;
+    }
+    .message{
+         display: flex;
+         flex-direction: column;
+         width: 60%;
+    }
+    .message textarea{
+         border-radius: 5px;
+         border: 0px;
+    }
+
+    .contact-details {
+         flex: 1;
+         margin-right: 50px;
+    }
+
+    .contact-details input{
+         width: 80%;
+         border-radius: 5px;
+         border: 0px;
+         padding: 15px 20px;
+         margin-bottom: 20px;
+    }
+    .message button{
+         color: #1d3d5f;
+         border: 0;
+         border-radius: 10px;
+         background: #00FFFF;
+         width: 140px;
+         height: 40px;
+         margin-top: 40px;
+         margin-left: auto;
+         text-transform: uppercase;
+         font-weight: bold;
+         cursor: pointer;
+         transition: 0.3s;
+    }
+    .message button:hover{
+         background: #000000;
+         color:#FFFFFF;
+         transition:0.2s;
+    }
+
+    footer{
+         height: 90px;
+         background-color:rgba(41, 41, 41, 1);
+    }
+    footer .container {
+         display: flex;
+         align-items: center;
+         height: 100%;
+    }
+
+    .social-media {
+         font-size: 200%;
+         width: auto;
+         margin-left: auto;
+    }
+
+    .social-media a i{
+         color: #FFFFFF;
+         transition: 0.2s;
+    }
+
+    .social-media a i:hover{
+         color: #00FFFF;
+         transition: 0.2;
+    }
+    .copyright{
+         color:#FFFFFF ;
+    }
+
+
+
+
+
+
+  </style>
+</head>
+
+<body>
+    <nav>
+       <ul>
+           <li><a href="#aboutus">ABOUT ME</a></li>
+           <li><a href="#project">EXPERIENCES & COURCES</a></li>
+           <li><a href="#contactus">CONTACT ME</a></li>
+
+       </ul>
+
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <img style="display: block;-webkit-user-select: none;margin: auto;cursor: zoom-in;background-color: hsl(0, 0%, 90%);transition: background-color 300ms;" src="https://media.licdn.com/dms/image/v2/D4D03AQFQi2lXFeu_tA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1694169640566?e=1729728000&v=beta&t=by7vklRruAFrnr79uQJ1VLAV5_NKzQRa3nZTjXzCbIs" width="500" height="500">
+            <h1>WELCOME TO MY PORTFOLIO</h1>
+
+
+
+
+        </div>
+
+
+    </section>
+    <section id="aboutus" class="aboutus">
+          <h2>ABOUT ME</h2>
+          <div class="aboutus-section">
+                <div class="img">
+                     <div class="aboutus-image"></div>
+                </div>
+                <div class="about-text">
+                   <p>Hello! I'm a dedicated B.Tech student specializing in Electronics and Communication. My journey in this field has been driven by a passion for innovation and a relentless pursuit of knowledge. Over the course of my studies, I've not only honed my technical skills but also achieved significant milestones that reflect my commitment to excellence.</p>
+
+                    <p>I've completed a series of rigorous courses that have equipped me with a solid foundation in electronics, communication systems, and cutting-edge technologies. These courses, combined with hands-on projects, have allowed me to develop a deep understanding of the principles and practices that drive this dynamic field.</p><p>My achievements include [mention specific achievements, awards, or recognitions you've received], which are a testament to my hard work and determination. I've also been fortunate to contribute to [mention any research, projects, or collaborations], where I applied my knowledge to solve real-world problems and push the boundaries of what's possible.</p>
+
+
+                    <p>As I continue to grow in my career, I'm excited to explore new opportunities, collaborate with like-minded professionals, and make a meaningful impact in the world of electronics and communication. Let's connect and create something remarkable together!</p>
+                    <p><b>Academic Excellence</b></p>
+                    <p>My academic pursuits have always been at the forefront of my success. I’ve completed an extensive array of courses that have provided me with a robust foundation in both theoretical and practical aspects of electronics and communication. These courses include [list a few key courses or subjects you have completed, e.g., Digital Signal Processing, VLSI Design, Wireless Communication, Embedded Systems]. Each of these has contributed to my in-depth understanding of the latest technologies and methodologies in the field.</p>
+                    <p><b>Hands-On Projects and Skills</b></p>
+                    <p>Theory alone is never enough, which is why I’ve actively engaged in hands-on projects that bring classroom learning to life. My projects include [mention key projects, e.g., designing a wireless sensor network for environmental monitoring, developing a prototype for a low-power communication system, etc.]. These experiences have sharpened my problem-solving skills, allowing me to tackle complex challenges with innovative solutions.</p>
+                    <p>Additionally, I’ve been involved in research that explores cutting-edge topics such as [mention any specific research areas, e.g., advanced communication protocols, nanotechnology in electronics, etc.]. My work in this area has not only expanded my knowledge but also contributed to ongoing advancements in the field.</p>
+                    <p><b>Achievements and Recognition</b></p>
+                    <p>Throughout my academic journey, I’ve been fortunate to earn several accolades that reflect my dedication and hard work. These include [mention any awards, scholarships, recognitions, e.g., securing the top position in a national electronics competition, being awarded a scholarship for academic excellence, etc.]. These achievements are milestones that motivate me to continue striving for excellence in everything I do.</p>
+                    <p><b>Continuous Learning and Future Goals</b></p>
+                    <p>The world of electronics and communication is ever-evolving, and I am committed to staying at the cutting edge of this dynamic field. I actively seek out new learning opportunities, whether through advanced coursework, certifications, or attending industry conferences. My goal is to not only keep pace with technological advancements but to contribute meaningfully to them.</p>
+                    <p>Looking ahead, I am excited to explore new challenges and opportunities that allow me to apply my skills and knowledge in impactful ways. Whether it’s collaborating on innovative projects, contributing to groundbreaking research, or entering the professional world, I am ready to make a significant contribution to the field of electronics and communication.</p>
+
+
+
+                </div>
+          </div>
+
+    </section>
+    <section id="project">
+          <div class="project">
+              <h2><b>ACHIEVEMENTS</b></h2>
+              <div class="project">
+                  <div class="achievements">
+                     <div class="text">
+                         <h3 class="project-name">SKILLS SHUTTER</h3>
+                         <div class="content">
+                             <p><b>Here's a concise "Short Shutter" section for my portfolio</b></p>
+
+                         </div>
+                         <a class="button"href="https://drive.google.com/drive/folders/1jK0m2kLsiJEzQH9EN58vAeherCwmIhEb?usp=drive_link" target="bank">View</a>
+                     </div>
+                  </div>
+              </div>
+          </div>
+
+    </section>
+    <section id="contactme" class="contact">
+        <h2><b>FEEDBACK</b></h2>
+        <p>Use this Comment box to keep giving me feedback for keep me motivated to improve to make it more easier for you.</p>
+        <form class="contact-form">
+            <div class="contact-details">
+
+                  <label for="name">Name</label>
+                  <input type="text"id="yourname" placeholder="yourname"/>
+                  <label for="subject">Subject</label>
+                  <input type="text"id="subject" placeholder="Reason for your message" />
+                  <label for="email">Email Adress</label>
+                  <input type="text"placeholder"<input type="text"id="subject" placeholder="Your email Address" />
+
+
+
+
+            </div>
+
+            <div class="message">
+            <label for="msg">Message</label>
+            <textarea name="msg" id="" cols="30" rows="10"></textarea>
+            <button type="submit">Submit</button>
+
+
+        </form>
+
+
+    </section>
+
+    <footer>
+         <div class="container">
+            <div class="copyright">
+                This site &copy; 2024 AKASH MAURYA
+            </div>
+         <div class="social-media">
+             <a href="https://www.facebook.com/incredibleindia/"><i class="fa fa-facebook-square" style="font-size:36px"></i></a>
+
+         </div>
+    </footer>
+
+</body>
+
+</html>

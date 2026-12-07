@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Akash Maurya Portfolio CMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="/admin/auth.css">
+</head>
+<body>
+    <main class="auth-card">
+        <div class="auth-brand">
+            <div class="auth-badge">AM</div>
+            <div>
+                <h1>Portfolio Admin</h1>
+                <p>Sign in to manage your live portfolio</p>
+            </div>
+        </div>
+
+        <div id="errorBox" class="error-box" role="alert"></div>
+
+        <form id="loginForm" autocomplete="on">
+            <div class="form-group">
+                <label for="identifier">Username or Email</label>
+                <input type="text" id="identifier" name="identifier" placeholder="Enter username or email" required autofocus>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    <button type="button" class="toggle-pw" id="togglePw" aria-label="Toggle password visibility">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn-login" id="submitBtn">
+                <i class="fa-solid fa-lock"></i> Sign In to Dashboard
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="/"><i class="fa-solid fa-arrow-left"></i> Back to Public Portfolio</a>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const errorBox = document.getElementById('errorBox');
+        const submitBtn = document.getElementById('submitBtn');
+        const pwInput = document.getElementById('password');
+        const togglePw = document.getElementById('togglePw');
+
+        togglePw.addEventListener('click', () => {
+            const isPw = pwInput.type === 'password';
+            pwInput.type = isPw ? 'text' : 'password';
+            togglePw.innerHTML = isPw ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            errorBox.classList.remove('visible');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        identifier: document.getElementById('identifier').value.trim(),
+                        password: pwInput.value
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.error || 'Login failed');
+                }
+                window.location.href = '/admin';
+            } catch (err) {
+                errorBox.textContent = err.message;
+                errorBox.classList.add('visible');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Sign In to Dashboard';
+            }
+        });
+    </script>
+</body>
+</html>
